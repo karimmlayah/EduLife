@@ -167,7 +167,7 @@
                 <td>{{ startup.date_creation|date:"M d, Y" }}</td>
                 <td>
                   <div class="d-flex gap-2">
-                    <a href="{% url 'edit_startup' startup.id_startup %}" class="btn btn-sm btn-primary" title="Edit">
+                     <a href="{% url 'edit_startup' startup.id_startup %}" class="btn btn-sm btn-primary" title="Edit">
                       <i class="bi bi-pencil"></i>
                     </a>
                     {% if startup.fond_actuel == 0 %}
@@ -182,6 +182,19 @@
                         <i class="bi bi-lock"></i>
                       </button>
                     {% endif %}
+                    <!-- ⭐ MANAGE MEMBERS BUTTON -->
+        <a href="{% url 'startup_members' startup.id_startup %}" 
+            class="btn btn-info btn-sm"
+           title="Manage Members">
+            <i class="bi bi-people-fill"></i>
+        </a>
+        <a href="{% url 'startup_members' startup.id_startup %}" 
+   class="btn btn-info btn-sm">
+    Manage Members
+</a>
+
+
+
                   </div>
                 </td>
               </tr>

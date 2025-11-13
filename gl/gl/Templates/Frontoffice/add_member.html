@@ -1,0 +1,234 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Add Member - {{ startup.nom_startup }}</title>
+
+  <!-- Favicons -->
+  <link href="{% static 'frontoffice/assets/img/favicon.png' %}" rel="icon">
+  <link href="{% static 'frontoffice/assets/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS -->
+  <link href="{% static 'frontoffice/assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'frontoffice/assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'frontoffice/assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link href="{% static 'frontoffice/assets/css/main.css' %}" rel="stylesheet">
+</head>
+
+<body class="schedule-page">
+
+  <!-- HEADER (same as Evently) -->
+   <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="" class="logo d-flex align-items-center">
+        <h1 class="sitename">Evently</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="">Home</a></li>
+          <li><a href="">About</a></li>
+          <li class="dropdown"><a href="#"><span>Startups</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="{% url 'startup_list' %}">Invest Now</a></li>
+              <li><a href="{% url 'create_startup' %}">Create a Startup</a></li>
+              <li><a href="{% url 'my_startups' %}">My Startups</a></li>
+            </ul>
+            
+          </li>
+          <li><a href="">Instructors</a></li>
+          <li><a href="">Pricing</a></li>
+          <li><a href="">Blog</a></li>
+          <li class="dropdown"><a href="#"><span>More Pages</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="">Course Details</a></li>
+              <li><a href="">Instructor Profile</a></li>
+              <li><a href="">Events</a></li>
+              <li><a href="">Blog Details</a></li>
+              <li><a href="">Terms</a></li>
+              <li><a href="">Privacy</a></li>
+              <li><a href="">404</a></li>
+            </ul>
+          </li>
+          {% if user.is_authenticated %}
+          <li class="dropdown"><a href="#"><span>My Account</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="{% url 'my_investissements' %}">My Investments</a></li>
+              <li><a href="{% url 'my_startups' %}">My Startups</a></li>
+            </ul>
+          </li>
+          {% endif %}
+          <li><a href="">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <a class="btn-getstarted" href="{% url 'create_startup' %}">Create Startup</a>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- PAGE TITLE -->
+    <div class="page-title dark-background" style="background-image: url({% static 'frontoffice/assets/img/events/showcase-9.webp' %} ) ;">
+      <div class="container position-relative">
+        <h1>My Startups</h1>
+        <p>Manage your startups, track funding progress, and update your information.</p>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="">Home</a></li>
+            <li class="current">My Startups</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+
+    <!-- FORM SECTION -->
+    <section class="section light-background py-5">
+      <div class="container">
+
+        <div class="card shadow border-0 mx-auto" style="max-width: 550px;">
+          <div class="card-header bg-primary text-white text-center">
+            <h4 class="mb-0">Add a New Member</h4>
+          </div>
+
+          <div class="card-body">
+
+            <form method="POST">
+              {% csrf_token %}
+
+              <div class="mb-3">
+                <label class="form-label">User (username or email)</label>
+                <input type="text" name="user" class="form-control" placeholder="ex: johndoe / johndoe@email.com" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Role in the Startup</label>
+                <input type="text" name="role" class="form-control" placeholder="ex: Developer, Designer, Manager">
+              </div>
+
+              <div class="d-flex justify-content-between mt-4">
+                <a href="{% url 'startup_members' startup.id_startup %}" class="btn btn-secondary">
+                  <i class="bi bi-arrow-left"></i> Back
+                </a>
+                <button type="submit" class="btn btn-primary">
+                  <i class="bi bi-person-plus-fill"></i> Add Member
+                </button>
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="footer" class="footer position-relative dark-background">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="" class="logo d-flex align-items-center">
+            <span class="sitename">Evently</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>A108 Adam Street</p>
+            <p>New York, NY 535022</p>
+            <p class="mt-3"><strong>Phone:</strong> <span>+1 5589 55488 55</span></p>
+            <p><strong>Email:</strong> <span>info@example.com</span></p>
+          </div>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="">Home</a></li>
+            <li><a href="">About us</a></li>
+            <li><a href="">Startups</a></li>
+            <li><a href="">Terms of service</a></li>
+            <li><a href="">Privacy policy</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="{% url 'create_startup' %}">Create Startup</a></li>
+            <li><a href="{% url 'startup_list' %}">Browse Startups</a></li>
+            <li><a href="#">Investment</a></li>
+            <li><a href="#">Mentorship</a></li>
+            <li><a href="#">Networking</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="">Blog</a></li>
+            <li><a href="">Events</a></li>
+            <li><a href="">Contact</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Support</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Account</h4>
+          <ul>
+            {% if user.is_authenticated %}
+            <li><a href="{% url 'my_investissements' %}">My Investments</a></li>
+            <li><a href="{% url 'my_startups' %}">My Startups</a></li>
+            {% else %}
+            <li><a href="#">Login</a></li>
+            <li><a href="#">Sign Up</a></li>
+            {% endif %}
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">Evently</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
+    </div>
+
+  </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
+    <i class="bi bi-arrow-up-short"></i>
+  </a>
+
+  <script src="{% static 'frontoffice/assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'frontoffice/assets/vendor/purecounter/purecounter_vanilla.js' %}"></script>
+  <script src="{% static 'frontoffice/assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'frontoffice/assets/js/main.js' %}"></script>
+
+</body>
+</html>
